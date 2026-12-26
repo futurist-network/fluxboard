@@ -1,0 +1,13 @@
+[package]
+name = "fluxboard-store"
+version = "0.1.0"
+description = "Хранение Fluxboard в SQLite: снимок документа и журнал операций"
+edition = "2024"
+authors = ["Futurist Network"]
+
+[dependencies]
+fluxboard-core = { path = "../fluxboard-core" }
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: числа в журнале читаются ровно теми же, какими были записаны.
+serde_json = { version = "1", features = ["float_roundtrip"] }

@@ -1,0 +1,12 @@
+[package]
+name = "fluxboard-graph"
+version = "0.1.0"
+description = "Реактивный граф Fluxboard: порядок пересчёта и значения по сценариям"
+edition = "2024"
+authors = ["Futurist Network"]
+
+[dependencies]
+fluxboard-core = { path = "../fluxboard-core" }
+fluxboard-expr = { path = "../fluxboard-expr" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

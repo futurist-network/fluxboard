@@ -1,0 +1,11 @@
+[package]
+name = "fluxboard-core"
+version = "0.1.0"
+description = "Ядро Fluxboard: документ полотна и операции над ним"
+edition = "2024"
+authors = ["Futurist Network"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: число с плавающей точкой читается ровно тем же, каким было записано.
+serde_json = { version = "1", features = ["float_roundtrip"] }

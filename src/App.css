@@ -1,0 +1,490 @@
+@import "./theme.css";
+
+:root {
+  font-family: Inter, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.003em;
+  color: var(--ink);
+  background: rgb(var(--bg-rgb) / var(--bg-alpha));
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(var(--accent-rgb) / 0.3);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar .core {
+  color: var(--ink-3);
+}
+
+.bar .warn {
+  color: var(--warn);
+  cursor: help;
+}
+
+.bar .spacer {
+  flex: 1;
+}
+
+.bar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+}
+
+.bar select,
+.bar button {
+  font: inherit;
+  color: inherit;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 5px 12px;
+}
+
+.bar button {
+  cursor: pointer;
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.bar button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.results {
+  border-collapse: collapse;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.results th,
+.results td {
+  padding: 5px 14px;
+  text-align: right;
+}
+
+.results th:first-child,
+.results td:first-child {
+  text-align: left;
+}
+
+.results th {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.canvas {
+  flex: 1;
+  min-height: 0;
+}
+
+.widget {
+  width: 200px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+}
+
+.widget-title {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.widget-value {
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.widget-value span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.bar .brand {
+  letter-spacing: 0.02em;
+}
+
+.bar .divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--line);
+}
+
+.bar button.ghost,
+button.ghost {
+  font: inherit;
+  color: var(--ink-2);
+  background: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+.bar button.ghost:hover:not(:disabled),
+button.ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.bar button.icon {
+  padding: 5px 9px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.bar button:focus-visible,
+.bar .switcher-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.bar .error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 420px;
+  color: var(--danger);
+}
+
+.bar .error button.icon {
+  border: 0;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+/* Переключатели выглядят как свои кнопки, а не как синие действия шапки. */
+.bar .switcher-button {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+
+.bar .switcher-popup li button {
+  background: none;
+  border: 0;
+}
+
+.bar .switcher-popup li button:hover,
+.bar .switcher-popup li button:focus-visible {
+  background: var(--surface-2);
+}
+
+.bar .switcher-popup li .switcher-action.danger {
+  background: var(--danger-fill);
+}
+
+.bar .switcher-popup li .switcher-rename button,
+.bar .switcher-create button {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+/* ---------- премиальная тема: шапка и кнопки ---------- */
+
+.bar {
+  gap: 10px;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel));
+  border-bottom: 1px solid var(--line);
+}
+
+.bar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bar .brand::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, var(--accent-strong), var(--accent-deep));
+  box-shadow: 0 0 18px rgb(var(--accent-rgb) / 0.35);
+}
+
+.bar .brand em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.bar select,
+.bar button {
+  border-radius: 9px;
+  padding: 7px 13px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+/* Главное действие — единственная залитая акцентом кнопка. */
+.bar button.popover-primary,
+.empty button,
+.chat-form button[type="submit"] {
+  color: var(--accent-ink);
+  font-weight: 600;
+  background: linear-gradient(180deg, var(--accent-strong), var(--accent));
+  border: 1px solid transparent;
+}
+
+.bar button.popover-primary:hover:not(:disabled),
+.empty button:hover,
+.chat-form button[type="submit"]:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.bar .switcher-button:hover:not(:disabled),
+.bar button.ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+
+.bar .switcher-button {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.bar .divider {
+  margin: 14px 4px;
+  background: var(--line);
+}
+
+.bar button.ghost {
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+.bar button.icon {
+  padding: 7px 10px;
+}
+
+.bar button:focus-visible,
+.bar .switcher-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- полотно React Flow ---------- */
+
+.react-flow.dark {
+  --xy-background-color: var(--bg);
+  --xy-background-pattern-dots-color: rgb(var(--tint) / calc(0.09 * var(--tint-k)));
+  --xy-edge-stroke: #7d7a73;
+  --xy-edge-stroke-selected: var(--accent);
+  --xy-connectionline-stroke: var(--accent);
+  --xy-handle-background-color: var(--surface);
+  --xy-handle-border-color: #7d7a73;
+  --xy-minimap-background-color: var(--panel);
+  --xy-minimap-mask-background-color: rgb(var(--shade) / calc(0.55 * var(--shade-k)));
+  --xy-minimap-node-background-color: rgb(var(--tint) / 0.2);
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: var(--surface-2);
+  --xy-controls-button-color: var(--ink-2);
+  --xy-controls-button-border-color: var(--line);
+  --xy-selection-background-color: rgb(var(--accent-rgb) / 0.08);
+  --xy-selection-border: 1px solid var(--accent);
+  --xy-resize-background-color: var(--accent);
+}
+
+.react-flow__minimap,
+.react-flow__controls {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.react-flow__handle {
+  width: 7px;
+  height: 7px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.react-flow__node:hover .react-flow__handle,
+.react-flow__node.selected .react-flow__handle,
+.react-flow__handle.connectingfrom,
+.react-flow__handle.connectingto {
+  opacity: 1;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.widget {
+  border-radius: var(--radius);
+  border-color: var(--line);
+  box-shadow: 0 1px 0 rgb(var(--tint) / calc(0.03 * var(--tint-k))) inset;
+}
+
+/* ---------- доска: полотно во всё окно, панели — стекло поверх него ---------- */
+
+.app.board {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.board .workspace {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.board .workspace .canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.board .bar,
+.board .chat,
+.board .inspector,
+.board .chat-open {
+  /* Плотность выбрана так, чтобы текст читался и там, где размытие фона не работает. */
+  background: rgb(var(--panel-rgb) / var(--glass));
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 40px rgb(var(--shade) / calc(0.45 * var(--shade-k)));
+}
+
+.board .bar {
+  position: absolute;
+  z-index: 30;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  height: 48px;
+  gap: 6px;
+  padding: 0 8px 0 14px;
+  border-radius: 14px;
+}
+
+.board .bar .brand {
+  margin-right: 6px;
+  font-size: 0;
+  gap: 0;
+}
+
+.board .bar .brand::before {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+}
+
+/* В шапке — ни одной лишней рамки: кнопки проявляются при наведении. */
+.board .bar .switcher-button,
+.board .bar button.ghost {
+  background: transparent;
+  border-color: transparent;
+  padding: 6px 10px;
+}
+
+.board .bar .switcher-button:hover:not(:disabled),
+.board .bar button.ghost:hover:not(:disabled),
+.board .bar .switcher-button[aria-expanded="true"] {
+  background: rgb(var(--tint) / calc(0.07 * var(--tint-k)));
+  border-color: transparent;
+}
+
+.board .bar > .switcher:first-of-type .switcher-label {
+  display: none;
+}
+
+.board .bar > .switcher:first-of-type .switcher-current {
+  font-weight: 600;
+}
+
+.board .bar .divider {
+  margin: 13px 4px;
+}
+
+.board .bar button.popover-primary {
+  padding: 6px 12px;
+  border-radius: 9px;
+}
+
+.board .bar .switcher-popup {
+  background: rgb(var(--surface-rgb) / var(--glass-hi));
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+
+/* «+ Добавить» — только обводка: акцент остаётся, но не режет глаз. */
+.board .bar button.popover-primary,
+.bar button.popover-primary {
+  color: var(--accent-strong);
+  font-weight: 500;
+  background: transparent;
+  border: 1px solid rgb(var(--accent-rgb) / 0.45);
+  filter: none;
+}
+
+.board .bar button.popover-primary:hover:not(:disabled),
+.bar button.popover-primary:hover:not(:disabled),
+.bar button.popover-primary[aria-expanded="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  filter: none;
+}
+
+.empty button {
+  color: var(--accent-strong);
+  font-weight: 500;
+  background: transparent;
+  border: 1px solid rgb(var(--accent-rgb) / 0.45);
+}
+
+.empty button:hover {
+  background: var(--accent-soft);
+  filter: none;
+}
+
+.bar .history-button {
+  margin-left: auto;
+}
+
+.bar .history-button[aria-pressed="true"] {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}

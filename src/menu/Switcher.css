@@ -1,0 +1,380 @@
+.switcher {
+  position: relative;
+}
+
+.switcher-button {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font: inherit;
+  color: inherit;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.switcher-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.switcher-label {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.switcher-current {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.switcher-caret {
+  color: var(--ink-3);
+}
+
+.switcher-popup {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  min-width: 280px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgb(var(--shade) / calc(0.5 * var(--shade-k)));
+  overflow: hidden;
+}
+
+.switcher-popup ul {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.switcher-popup li {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.switcher-popup li button {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  padding: 7px 8px;
+  cursor: pointer;
+}
+
+.switcher-popup li .switcher-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.switcher-popup li .switcher-action {
+  color: var(--ink-3);
+  padding: 7px 8px;
+  white-space: nowrap;
+}
+
+.switcher-popup li .switcher-action.danger {
+  color: #fff;
+  background: var(--danger-fill);
+}
+
+
+.switcher-popup li button:hover,
+.switcher-popup li button:focus-visible {
+  background: var(--surface-2);
+  outline: none;
+}
+
+.switcher-check {
+  width: 14px;
+  color: var(--accent);
+}
+
+.switcher-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.switcher-hint,
+.switcher-empty {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.switcher-empty {
+  padding: 8px 12px;
+}
+
+.switcher-create {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.switcher-create input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  padding: 5px 8px;
+}
+
+.switcher-create button {
+  font: inherit;
+  color: inherit;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.switcher-create button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.switcher-create.switcher-rename {
+  flex: 1;
+  border-top: 0;
+  padding: 2px;
+}
+
+.switcher-popup li .switcher-rename button {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 5px 10px;
+}
+
+.settings-popup {
+  left: auto;
+  right: 0;
+  width: 320px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.settings-row input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.settings-row span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.settings-row small {
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+
+.settings-popup .settings-link {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: var(--ink-2);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.settings-popup .settings-link:hover {
+  background: var(--surface-2);
+}
+
+.settings-badge {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warn);
+  align-self: center;
+}
+
+.popover-primary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.popover-primary .switcher-caret {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.popover-body {
+  min-width: 230px;
+  padding: 4px;
+}
+
+.bar .popover-body button.menu-item,
+.popover-body button.menu-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.bar .popover-body button.menu-item:hover,
+.popover-body button.menu-item:hover {
+  background: var(--surface-2);
+}
+
+.menu-item small {
+  color: var(--ink-3);
+}
+
+.popover-body .check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.popover-body .check-row:hover {
+  background: var(--surface-2);
+}
+
+.popover-body .check-row input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+}
+
+.popover-body .check-row span {
+  flex: 1;
+}
+
+.popover-body .check-row small,
+.popover-body .popover-empty {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.popover-body .popover-empty {
+  padding: 8px 10px;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.settings-section > strong {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.settings-section select,
+.settings-section input[type="text"] {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  padding: 6px 8px;
+}
+
+.settings-section small {
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+
+.settings-section .settings-row {
+  padding: 0;
+}
+
+/* ---------- премиальная тема ---------- */
+
+.switcher-popup {
+  top: calc(100% + 8px);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.switcher-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.switcher-current {
+  font-weight: 500;
+}
+
+.switcher-check {
+  color: var(--accent);
+}
+
+.switcher-create input:focus-visible,
+.settings-section input:focus-visible,
+.settings-section select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.bar .switcher-popup li .switcher-rename button,
+.bar .switcher-create button,
+.switcher-create button {
+  color: var(--accent-ink);
+  font-weight: 600;
+  background: var(--accent);
+  border-color: transparent;
+}
+
+.settings-badge {
+  background: var(--warn);
+}

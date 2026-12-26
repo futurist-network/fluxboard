@@ -1,0 +1,393 @@
+/* Редактор оформленного текста: поверх базовых правил .editor из canvas.css. */
+
+.ed {
+  position: relative;
+  width: min(1040px, calc(100% - 48px));
+  height: min(860px, calc(100% - 48px));
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.ed.ed-wide {
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+}
+
+.ed .editor-head .ed-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  padding: 0;
+}
+
+.ed .editor-head .ed-icon[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+/* ---------- панель ---------- */
+
+.ed .editor-bar {
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 7px 12px;
+}
+
+.ed .editor-group {
+  gap: 1px;
+}
+
+.ed .editor-bar button,
+.ed-bubble button {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  color: var(--ink-2);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.ed .editor-bar button:hover,
+.ed-bubble button:hover {
+  color: var(--ink);
+  background: rgb(var(--tint) / calc(0.07 * var(--tint-k)));
+}
+
+.ed .editor-bar button[aria-pressed="true"],
+.ed-bubble button[aria-pressed="true"] {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.ed .editor-bar button:focus-visible,
+.ed-bubble button:focus-visible,
+.ed-menu button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ed-sep {
+  flex: none;
+  width: 1px;
+  height: 18px;
+  margin: 0 5px;
+  background: var(--line-strong);
+}
+
+.ed-table-tools button {
+  color: var(--accent);
+}
+
+/* ---------- страница ---------- */
+
+.ed-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.ed-outline {
+  flex: none;
+  width: 190px;
+  padding: 22px 8px 22px 16px;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+}
+
+.ed-outline b {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.ed-outline button {
+  display: block;
+  width: 100%;
+  padding: 4px 8px;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 17px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-3);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ed-outline button.sub {
+  padding-left: 20px;
+  font-size: 12px;
+}
+
+.ed-outline button:hover {
+  color: var(--ink);
+  background: rgb(var(--tint) / calc(0.05 * var(--tint-k)));
+}
+
+.ed-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+/* Колонка удобной для чтения ширины по центру. */
+.ed .editor-page {
+  flex: none;
+  overflow: visible;
+  max-width: 740px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 34px 40px 120px;
+  box-sizing: border-box;
+}
+
+.ed .editor-page:has(> p:only-child:empty)::before,
+.ed .editor-page:has(> p:only-child > br:only-child)::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  color: var(--ink-4);
+  pointer-events: none;
+}
+
+.ed .editor-page ::selection {
+  background: rgb(var(--accent-rgb) / 0.28);
+}
+
+/* ---------- таблица и список дел: и в редакторе, и на карточке ---------- */
+
+.doc-body table {
+  width: 100%;
+  margin: 10px 0 12px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.93em;
+}
+
+.doc-body th,
+.doc-body td {
+  min-width: 48px;
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--line-strong);
+}
+
+.doc-body th {
+  font-weight: 600;
+  color: var(--ink);
+  background: rgb(var(--tint) / calc(0.045 * var(--tint-k)));
+}
+
+.doc-body ul[data-check] {
+  padding-left: 4px;
+  list-style: none;
+}
+
+.doc-body ul[data-check] > li {
+  position: relative;
+  padding-left: 26px;
+}
+
+.doc-body ul[data-check] > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.28em;
+  width: 15px;
+  height: 15px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--ink-4);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.doc-body ul[data-check] > li[data-done]::before {
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23201a0c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.3 3 3 6-6.5'/%3E%3C/svg%3E")
+    center / 12px no-repeat;
+  border-color: var(--accent);
+}
+
+.doc-body ul[data-check] > li[data-done] {
+  color: var(--ink-4);
+  text-decoration: line-through;
+}
+
+/* ---------- всплывающие панели ---------- */
+
+.ed-bubble,
+.ed-menu {
+  position: absolute;
+  z-index: 5;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  box-shadow: 0 14px 40px rgb(var(--shade) / calc(0.55 * var(--shade-k)));
+}
+
+.ed-bubble {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 4px;
+  transform: translateY(calc(-100% - 8px));
+  animation: ed-pop 0.12s ease-out;
+}
+
+.ed-bubble .ed-ai {
+  display: flex;
+  gap: 5px;
+  padding: 0 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ed-bubble .ed-ai:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ed-menu {
+  display: flex;
+  flex-direction: column;
+  min-width: 230px;
+  max-height: 320px;
+  padding: 5px;
+  overflow-y: auto;
+  animation: ed-pop 0.12s ease-out;
+}
+
+.ed-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  font-size: 13px;
+  text-align: left;
+  color: var(--ink-2);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.ed-menu button span {
+  flex: 1;
+}
+
+.ed-menu button svg {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.ed-menu button:hover,
+.ed-menu button.on {
+  color: var(--ink);
+  background: rgb(var(--tint) / calc(0.07 * var(--tint-k)));
+}
+
+.ed-menu button.on svg {
+  color: var(--accent);
+}
+
+.ed-menu kbd {
+  font: 11px/1 "JetBrains Mono", ui-monospace, monospace;
+  color: var(--ink-4);
+}
+
+.ed-ai-menu {
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 210px;
+}
+
+.ed-link {
+  flex-direction: row;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ed-link input {
+  width: 260px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: rgb(var(--shade) / calc(0.3 * var(--shade-k)));
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  outline: 0;
+}
+
+.ed-link input:focus {
+  border-color: var(--accent);
+}
+
+.ed-link button[type="submit"] {
+  color: var(--accent);
+}
+
+/* ---------- подвал ---------- */
+
+.ed-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: var(--ink-4);
+  border-top: 1px solid var(--line);
+}
+
+.ed-foot .ed-hint {
+  margin-left: auto;
+}
+
+.ed-foot .ed-error {
+  color: var(--danger);
+}
+
+.ed-ai-busy {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+}
+
+@keyframes ed-pop {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-100% - 4px));
+  }
+}
+
+.ed-menu {
+  animation-name: ed-pop-menu;
+}
+
+@keyframes ed-pop-menu {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed,
+  .ed-bubble,
+  .ed-menu {
+    animation: none;
+    transition: none;
+  }
+}

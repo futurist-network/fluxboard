@@ -1,0 +1,335 @@
+/* История изменений: плавающая стеклянная панель с лентой по дням. */
+
+.timeline {
+  position: absolute;
+  z-index: 21;
+  top: 72px;
+  right: 12px;
+  bottom: 12px;
+  width: 320px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  font-size: 13px;
+  background: rgb(var(--panel-rgb) / 0.94);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.timeline button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.timeline button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.timeline button:focus-visible,
+.timeline input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.timeline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 10px 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.timeline-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.timeline .timeline-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--ink-3);
+}
+
+.timeline .timeline-close:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.timeline-error {
+  margin: 0;
+  padding: 8px 16px;
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--line);
+}
+
+.timeline-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 8px 12px;
+}
+
+.timeline-day h3 {
+  position: sticky;
+  top: -4px;
+  z-index: 1;
+  margin: 0;
+  padding: 12px 8px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: linear-gradient(rgb(var(--panel-rgb) / 0.96) 70%, transparent);
+}
+
+.timeline ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Вертикальная линия ленты проходит через точки строк: колонка времени 44px, затем точка. */
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 62px;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.timeline-day:last-of-type > ul > .timeline-item:last-child::before {
+  bottom: auto;
+  height: 16px;
+}
+
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 59px;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1.5px solid var(--ink-4);
+}
+
+.timeline-item.ai::after {
+  top: 12px;
+  left: 58px;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.timeline-item.revert::after {
+  border-color: var(--ink-2);
+}
+
+.timeline-item.start::after {
+  background: var(--ink-4);
+}
+
+.timeline-row-wrap {
+  display: flex;
+  align-items: flex-start;
+}
+
+.timeline .timeline-row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  width: 100%;
+  padding: 7px 8px;
+  text-align: left;
+  border-radius: 10px;
+}
+
+.timeline .timeline-row:hover,
+.timeline-item[aria-current="true"] > .timeline-row,
+.timeline-item[aria-current="true"] > .timeline-row-wrap > .timeline-row {
+  background: var(--surface);
+}
+
+.timeline-time {
+  flex: none;
+  width: 44px;
+  padding-top: 1px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--ink-3);
+  text-align: right;
+}
+
+.timeline-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.timeline-caption {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.timeline-title {
+  color: var(--ink);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.timeline-item.edit .timeline-title,
+.timeline-item.start .timeline-title {
+  color: var(--ink-2);
+}
+
+.timeline-sub {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-3);
+}
+
+.timeline .timeline-toggle {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 4px 0 0 2px;
+  border-radius: 8px;
+  color: var(--ink-3);
+}
+
+.timeline .timeline-toggle:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.timeline-nested .timeline-item::after {
+  top: 14px;
+  left: 60px;
+  width: 5px;
+  height: 5px;
+  border: 0;
+  background: var(--ink-4);
+}
+
+.timeline-nested .timeline-row {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.timeline-nested .timeline-title {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* Действия выбранной точки: под текстом строки, правее линии. */
+.timeline-actions,
+.timeline-branch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 8px 8px 82px;
+}
+
+.timeline .timeline-actions button,
+.timeline .timeline-branch button {
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+
+.timeline .timeline-actions button:hover:not(:disabled),
+.timeline .timeline-branch button:hover:not(:disabled) {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.timeline .timeline-actions button.danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.timeline .timeline-actions button.danger:hover:not(:disabled) {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.timeline-current {
+  font-size: 12px;
+  color: var(--ink-4);
+}
+
+.timeline-branch input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 12px;
+  color: var(--ink);
+  background: rgb(var(--shade) / calc(0.28 * var(--shade-k)));
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.timeline .timeline-more {
+  display: block;
+  width: calc(100% - 16px);
+  margin: 10px 8px 0;
+  padding: 7px 10px;
+  font-size: 12px;
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+}
+
+.timeline .timeline-more:hover:not(:disabled) {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+}
+
+.timeline-empty {
+  margin: 16px 8px;
+  font-size: 12px;
+  color: var(--ink-3);
+}

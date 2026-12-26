@@ -1,0 +1,23 @@
+# сборка
+/target
+/dist
+node_modules
+src-tauri/gen/schemas
+
+# локальное
+*.local
+*.log
+.env
+.env.*
+
+# редакторы и системы
+.idea
+.vscode
+.DS_Store
+Thumbs.db
+
+# рабочие материалы и файлы проектов
+*.xlsx
+*.fluxboard
+*.fluxboard-shm
+*.fluxboard-wal

@@ -1,0 +1,8 @@
+[package]
+name = "fluxboard-expr"
+version = "0.1.0"
+description = "Разбор и вычисление формул Fluxboard"
+edition = "2024"
+authors = ["Futurist Network"]
+
+[dependencies]

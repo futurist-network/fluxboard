@@ -1,0 +1,161 @@
+/*
+ * Темы. Цвета заданы тройками «r g b», чтобы любой из них можно было взять с прозрачностью:
+ * rgb(var(--panel-rgb) / 0.86). Тема (тёмная/светлая), оттенок поверхностей и цвет акцента
+ * выбираются независимо атрибутами на <html>; их ставит theme.ts.
+ */
+
+:root {
+  color-scheme: dark;
+  /* Графит: нейтральные тёмные поверхности. */
+  --bg-rgb: 11 11 13;
+  --panel-rgb: 16 16 19;
+  --surface-rgb: 23 24 28;
+  --surface-2-rgb: 31 32 37;
+  /* Цвет «плёнки» для линий и подсветок и множитель её плотности. */
+  --tint: 255 255 255;
+  --tint-k: 1;
+  /* Цвет теней и множитель их плотности. */
+  --shade: 0 0 0;
+  --shade-k: 1;
+  --scrim: 5 5 7;
+  --ink: #f3f1ec;
+  --ink-2: #c9c6bf;
+  --ink-3: #8f8c85;
+  --ink-4: #66645f;
+  --accent-rgb: 217 185 121;
+  --accent-mix: #fff;
+  --accent-ink: #1a1408;
+  --danger: #ef8a7c;
+  --danger-fill: #b8392c;
+  --good: #53c556;
+  --warn: #e7a33c;
+  --violet: #9887ef;
+  --blue: #6fb1f5;
+  /* Непрозрачность фона окна: меньше единицы — сквозь полотно виден рабочий стол. */
+  --bg-alpha: 1;
+  /* Плотность «стеклянных» панелей поверх полотна. */
+  --glass: 0.86;
+  --glass-hi: 0.92;
+  --radius: 12px;
+}
+
+:root[data-tone="warm"] {
+  --bg-rgb: 15 13 11;
+  --panel-rgb: 21 18 15;
+  --surface-rgb: 30 26 22;
+  --surface-2-rgb: 39 34 29;
+}
+
+:root[data-tone="cool"] {
+  --bg-rgb: 10 13 19;
+  --panel-rgb: 14 18 26;
+  --surface-rgb: 21 26 36;
+  --surface-2-rgb: 29 35 47;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-rgb: 240 240 237;
+  --panel-rgb: 248 248 246;
+  --surface-rgb: 254 254 253;
+  --surface-2-rgb: 236 236 232;
+  --tint: 32 30 26;
+  --tint-k: 1.45;
+  --shade: 70 62 48;
+  --shade-k: 0.34;
+  --scrim: 60 56 50;
+  --glass: 0.96;
+  --glass-hi: 0.98;
+  --ink: #1f1e1c;
+  --ink-2: #45433f;
+  --ink-3: #74716b;
+  --ink-4: #9d9a93;
+  --accent-rgb: 150 108 36;
+  --accent-mix: #000;
+  --accent-ink: #fff;
+  --danger: #c2412f;
+  --danger-fill: #c2412f;
+  --good: #2c8f38;
+  --warn: #a96d06;
+  --violet: #6a55d6;
+  --blue: #2a74cf;
+}
+
+:root[data-theme="light"][data-tone="warm"] {
+  --bg-rgb: 240 235 224;
+  --panel-rgb: 247 243 234;
+  --surface-rgb: 253 250 243;
+  --surface-2-rgb: 235 229 216;
+}
+
+:root[data-theme="light"][data-tone="cool"] {
+  --bg-rgb: 234 238 244;
+  --panel-rgb: 244 247 251;
+  --surface-rgb: 253 254 255;
+  --surface-2-rgb: 227 233 242;
+}
+
+/* Акцент: в тёмной теме светлый, в светлой — глубокий, чтобы читался как текст. */
+:root[data-accent="blue"] { --accent-rgb: 111 177 245; --accent-ink: #06121f; }
+:root[data-accent="green"] { --accent-rgb: 112 204 134; --accent-ink: #06170b; }
+:root[data-accent="violet"] { --accent-rgb: 164 150 246; --accent-ink: #0e0a24; }
+:root[data-accent="coral"] { --accent-rgb: 240 142 122; --accent-ink: #210a05; }
+:root[data-accent="teal"] { --accent-rgb: 92 202 196; --accent-ink: #031615; }
+:root[data-theme="light"][data-accent="blue"] { --accent-rgb: 34 100 204; --accent-ink: #fff; }
+:root[data-theme="light"][data-accent="green"] { --accent-rgb: 28 128 66; --accent-ink: #fff; }
+:root[data-theme="light"][data-accent="violet"] { --accent-rgb: 104 80 212; --accent-ink: #fff; }
+:root[data-theme="light"][data-accent="coral"] { --accent-rgb: 198 74 52; --accent-ink: #fff; }
+:root[data-theme="light"][data-accent="teal"] { --accent-rgb: 12 122 122; --accent-ink: #fff; }
+
+/*
+ * Островки, которые остаются тёмными в любой теме: код, макеты устройств, стойка, карта.
+ * Правило ниже пересчитывает для них производные цвета.
+ */
+.card.bk-code,
+.device-frame,
+.rack,
+.map-view {
+  color-scheme: dark;
+  --bg-rgb: 11 11 13;
+  --panel-rgb: 16 16 19;
+  --surface-rgb: 23 24 28;
+  --surface-2-rgb: 31 32 37;
+  --tint: 255 255 255;
+  --tint-k: 1;
+  --shade: 0 0 0;
+  --shade-k: 1;
+  --ink: #f3f1ec;
+  --ink-2: #c9c6bf;
+  --ink-3: #8f8c85;
+  --ink-4: #66645f;
+}
+
+:root,
+.card.bk-code,
+.device-frame,
+.rack,
+.map-view {
+  --bg: rgb(var(--bg-rgb));
+  --panel: rgb(var(--panel-rgb));
+  --panel-hi: color-mix(in srgb, rgb(var(--panel-rgb)) 55%, rgb(var(--surface-rgb)));
+  --surface: rgb(var(--surface-rgb));
+  --surface-2: rgb(var(--surface-2-rgb));
+  --line: rgb(var(--tint) / calc(0.07 * var(--tint-k)));
+  --line-strong: rgb(var(--tint) / calc(0.13 * var(--tint-k)));
+  --accent: rgb(var(--accent-rgb));
+  --accent-strong: color-mix(in srgb, rgb(var(--accent-rgb)) 80%, var(--accent-mix));
+  --accent-deep: color-mix(in srgb, rgb(var(--accent-rgb)) 74%, #000);
+  --accent-soft: rgb(var(--accent-rgb) / 0.12);
+  --danger-line: color-mix(in srgb, var(--danger) 35%, transparent);
+  --danger-soft: color-mix(in srgb, var(--danger) 10%, transparent);
+  --shadow: 0 18px 48px rgb(var(--shade) / calc(0.55 * var(--shade-k))), 0 2px 6px rgb(var(--shade) / calc(0.35 * var(--shade-k)));
+}
+
+/* Цвет «светлых чернил», сохранённый в тексте, на светлой теме заменяется обычным. */
+font[color="#f3f1ec"] {
+  color: inherit;
+}
+
+:root[data-theme="light"] font[color]:not([color="#f3f1ec"]) {
+  filter: brightness(0.72) saturate(1.35);
+}

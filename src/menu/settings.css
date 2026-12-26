@@ -1,0 +1,484 @@
+/* Окно настроек: разделы слева, строки «название — управление» справа. */
+
+.set-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: rgb(var(--scrim) / 0.62);
+  animation: set-fade 0.14s ease-out;
+}
+
+.set-window {
+  display: flex;
+  width: min(820px, calc(100% - 48px));
+  height: min(540px, calc(100% - 48px));
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--panel-hi);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  box-shadow: 0 30px 90px rgb(var(--shade) / calc(0.6 * var(--shade-k)));
+  animation: set-rise 0.18s ease-out;
+}
+
+/* ---------- разделы ---------- */
+
+.set-nav {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 216px;
+  padding: 20px 10px 14px;
+  background: rgb(var(--shade) / calc(0.22 * var(--shade-k)));
+  border-right: 1px solid var(--line);
+}
+
+.set-nav strong {
+  padding: 0 10px 14px;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.set-nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  color: var(--ink-3);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.set-nav button:hover {
+  color: var(--ink);
+  background: rgb(var(--tint) / calc(0.05 * var(--tint-k)));
+}
+
+.set-nav button[aria-current="page"] {
+  color: var(--ink);
+  background: rgb(var(--tint) / calc(0.08 * var(--tint-k)));
+}
+
+.set-nav button[aria-current="page"] svg {
+  color: var(--accent);
+}
+
+.set-version {
+  margin-top: auto;
+  padding: 0 10px;
+  font-size: 11.5px;
+  color: var(--ink-4);
+}
+
+/* ---------- содержимое ---------- */
+
+.set-pane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 22px 28px 24px;
+  overflow-y: auto;
+}
+
+.set-pane h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.set-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--ink-3);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.set-close:hover {
+  color: var(--ink);
+  background: rgb(var(--tint) / calc(0.07 * var(--tint-k)));
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.set-row:last-child {
+  border-bottom: 0;
+}
+
+.set-row.stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.set-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.set-text b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.set-text small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--ink-3);
+}
+
+.set-control {
+  flex: none;
+}
+
+.set-empty {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+/* ---------- управление ---------- */
+
+.set-toggle {
+  position: relative;
+  width: 40px;
+  height: 23px;
+  padding: 0;
+  background: rgb(var(--tint) / calc(0.12 * var(--tint-k)));
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s;
+}
+
+.set-toggle i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 17px;
+  height: 17px;
+  background: #e9e7e1;
+  border-radius: 50%;
+  transition: transform 0.16s ease;
+}
+
+.set-toggle[aria-checked="true"] {
+  background: var(--accent);
+}
+
+.set-toggle[aria-checked="true"] i {
+  background: var(--accent-ink);
+  transform: translateX(17px);
+}
+
+.set-toggle:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.set-seg {
+  display: inline-flex;
+  padding: 3px;
+  background: rgb(var(--shade) / calc(0.3 * var(--shade-k)));
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.set-row.stack .set-seg {
+  display: flex;
+}
+
+.set-seg button {
+  flex: 1;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.set-seg button:hover {
+  color: var(--ink);
+}
+
+.set-seg button[aria-checked="true"] {
+  color: var(--ink);
+  background: rgb(var(--tint) / calc(0.1 * var(--tint-k)));
+  box-shadow: 0 1px 2px rgb(var(--shade) / calc(0.4 * var(--shade-k)));
+}
+
+.set-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 11px;
+  font: 13px/1.4 "JetBrains Mono", ui-monospace, monospace;
+  color: var(--ink);
+  background: rgb(var(--shade) / calc(0.3 * var(--shade-k)));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: 0;
+}
+
+.set-input:focus {
+  border-color: var(--accent);
+}
+
+.set-button {
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: rgb(var(--tint) / calc(0.06 * var(--tint-k)));
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.set-button:hover {
+  background: rgb(var(--tint) / calc(0.1 * var(--tint-k)));
+}
+
+.set-toggle:focus-visible,
+.set-seg button:focus-visible,
+.set-nav button:focus-visible,
+.set-button:focus-visible,
+.set-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- клавиши ---------- */
+
+.set-keys {
+  margin: 0;
+}
+
+.set-keys > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.set-keys > div:last-child {
+  border-bottom: 0;
+}
+
+.set-keys dt {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.set-keys dd {
+  margin: 0;
+}
+
+.set-keys kbd {
+  padding: 3px 8px;
+  font: 12px/1.4 "JetBrains Mono", ui-monospace, monospace;
+  color: var(--ink-2);
+  background: rgb(var(--tint) / calc(0.06 * var(--tint-k)));
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+}
+
+@keyframes set-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes set-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .set-veil,
+  .set-window {
+    animation: none;
+  }
+}
+
+/* ---------- подключение ИИ ---------- */
+
+.set-note {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  background: rgb(var(--tint) / calc(0.04 * var(--tint-k)));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.set-note.warn {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 35%, transparent);
+  background: color-mix(in srgb, var(--warn) 7%, transparent);
+}
+
+.set-note.good {
+  color: var(--good);
+  border-color: color-mix(in srgb, var(--good) 35%, transparent);
+  background: color-mix(in srgb, var(--good) 7%, transparent);
+}
+
+.set-link {
+  padding: 0;
+  font: inherit;
+  color: var(--accent-strong);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.set-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.set-line .set-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.set-line .set-button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.set-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.set-ok {
+  flex: 1;
+  font-size: 13px;
+  color: var(--good);
+}
+
+.set-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.set-chips.models {
+  max-height: 132px;
+  overflow-y: auto;
+}
+
+.set-chips button {
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  background: rgb(var(--tint) / calc(0.05 * var(--tint-k)));
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.set-chips button:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.set-chips button[aria-pressed="true"] {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---------- оформление: образцы акцента и ползунок ---------- */
+
+.set-swatches {
+  display: flex;
+  gap: 8px;
+}
+
+.set-swatches button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: var(--swatch);
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  outline: 1px solid var(--line-strong);
+  cursor: pointer;
+}
+
+.set-swatches button[aria-checked="true"] {
+  outline: 2px solid var(--swatch);
+}
+
+.set-swatches button:focus-visible {
+  outline: 2px solid var(--ink);
+}
+
+.set-swatches [data-accent="gold"] { --swatch: #c9a55e; }
+.set-swatches [data-accent="blue"] { --swatch: #4f93e6; }
+.set-swatches [data-accent="green"] { --swatch: #45ad63; }
+.set-swatches [data-accent="violet"] { --swatch: #8a76ec; }
+.set-swatches [data-accent="coral"] { --swatch: #e06f58; }
+.set-swatches [data-accent="teal"] { --swatch: #2fa7a3; }
+
+.set-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.set-range input {
+  width: 150px;
+  accent-color: var(--accent);
+}
+
+.set-range output {
+  min-width: 36px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  text-align: right;
+}
