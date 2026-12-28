@@ -4,6 +4,19 @@
 
 Автор — Futurist Network.
 
+## Скачать
+
+Последняя версия — на странице [Releases](https://github.com/futurist-network/fluxboard/releases/latest).
+
+| Система | Файл |
+|---|---|
+| Windows | [установщик .exe](https://github.com/futurist-network/fluxboard/releases/download/v0.1.0/Fluxboard_0.1.0_x64-setup.exe) · [.msi](https://github.com/futurist-network/fluxboard/releases/download/v0.1.0/Fluxboard_0.1.0_x64_en-US.msi) |
+| macOS, Apple Silicon | [.dmg](https://github.com/futurist-network/fluxboard/releases/download/v0.1.0/Fluxboard_0.1.0_aarch64.dmg) |
+| macOS, Intel | [.dmg](https://github.com/futurist-network/fluxboard/releases/download/v0.1.0/Fluxboard_0.1.0_x64.dmg) |
+| Linux | [.deb](https://github.com/futurist-network/fluxboard/releases/download/v0.1.0/Fluxboard_0.1.0_amd64.deb) · [.rpm](https://github.com/futurist-network/fluxboard/releases/download/v0.1.0/Fluxboard-0.1.0-1.x86_64.rpm) · [.AppImage](https://github.com/futurist-network/fluxboard/releases/download/v0.1.0/Fluxboard_0.1.0_amd64.AppImage) |
+
+Установщики не подписаны: Windows и macOS при первом запуске покажут предупреждение — его нужно подтвердить вручную.
+
 ## Что внутри
 
 - **Полотно** — 60 видов блоков в девяти группах: заметки, ссылки, таблицы, диаграммы, задачи, канбан, SWOT, схемы, карты, макеты устройств, этапы.
