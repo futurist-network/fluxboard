@@ -104,6 +104,8 @@ const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 
 /** Узлы без слоя в панели слоёв. */
 const NO_LAYER = "";
+const MIN_ZOOM = 0.1;
+const MAX_ZOOM = 2;
 
 
 /** Идентификатор строки «База» в переключателе сценариев. */
@@ -193,13 +195,20 @@ function Canvas({ onBench }: Props) {
   // Слой с узором перерисовывался на каждом кадре, а переменные стилей на общем
   // контейнере заставляли браузер заново считать стили всех карточек.
   const grid = useRef<HTMLDivElement>(null);
-  const zoomSeen = useRef(0);
+  const growSeen = useRef(0);
+  const growTimer = useRef(0);
   useOnViewportChange({
     onChange: ({ x, y, zoom }) => {
-      if (zoom !== zoomSeen.current) {
-        zoomSeen.current = zoom;
-        // Обратный масштаб — для подписей этапов: при отдалении они остаются читаемыми.
-        pane.current?.style.setProperty("--inv-zoom", String(1 / zoom));
+      // Подписи этапов при отдалении растут, чтобы оставаться читаемыми. Множитель пишется
+      // прямо на подписи и только когда заметно изменился: переменная на общем контейнере
+      // заставляла браузер на каждом кадре масштаба пересчитывать стили всех карточек.
+      const grow = Math.round(Math.min(2.8, Math.max(1, 0.72 / zoom)) * 25) / 25;
+      if (grow !== growSeen.current) {
+        growSeen.current = grow;
+        pane.current?.querySelectorAll<HTMLElement>(".stage-title").forEach((el) => el.style.setProperty("--grow", String(grow)));
+        // Общая переменная — для подписей, которые появятся позже; обновляется, когда камера встала.
+        window.clearTimeout(growTimer.current);
+        growTimer.current = window.setTimeout(() => pane.current?.style.setProperty("--inv-zoom", String(grow / 0.72)), 200);
       }
       const layer = grid.current;
       if (!layer) return;
@@ -210,6 +219,63 @@ function Canvas({ onBench }: Props) {
       layer.style.backgroundPosition = `${x % step}px ${y % step}px`;
     },
   });
+  // Плавный масштаб колесом: щелчок колеса задаёт цель, камера доезжает до неё за несколько
+  // кадров. Без этого каждый щелчок — скачок на ~15%, и масштаб выглядит рывками.
+  useEffect(() => {
+    const host = pane.current;
+    if (!host) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let goal = 0;
+    let last = 0;
+    // Точка полотна под курсором и её место в окне: она остаётся на месте, пока меняется масштаб.
+    let at = { px: 0, py: 0, fx: 0, fy: 0 };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+    const place = (zoom: number) => void flow.setViewport({ x: at.px - at.fx * zoom, y: at.py - at.fy * zoom, zoom });
+    const tick = (now: number) => {
+      const zoom = flow.getZoom();
+      const left = Math.log(goal / zoom);
+      if (Math.abs(left) < 0.002) {
+        frame = 0;
+        place(goal);
+        return;
+      }
+      const k = 1 - Math.exp(-Math.min(now - last, 50) / 55);
+      last = now;
+      place(zoom * Math.exp(left * k));
+      frame = requestAnimationFrame(tick);
+    };
+    const onWheel = (e: WheelEvent) => {
+      const target = e.target as Element | null;
+      const root = target?.closest?.(".react-flow");
+      if (!root || target?.closest(".nowheel, .react-flow__panel")) return;
+      e.preventDefault();
+      const view = flow.getViewport();
+      const box = root.getBoundingClientRect();
+      const px = e.clientX - box.left;
+      const py = e.clientY - box.top;
+      at = { px, py, fx: (px - view.x) / view.zoom, fy: (py - view.y) / view.zoom };
+      const delta = -e.deltaY * (e.deltaMode === 1 ? 0.05 : e.deltaMode ? 1 : 0.002) * (e.ctrlKey ? 10 : 1);
+      goal = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, (frame ? goal : view.zoom) * 2 ** delta));
+      if (calm.matches) {
+        place(goal);
+      } else if (!frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    host.addEventListener("wheel", onWheel, { passive: false });
+    // Начали тянуть полотно или карточку — масштаб не доезжает, иначе он спорил бы с рукой.
+    host.addEventListener("pointerdown", stop, true);
+    return () => {
+      stop();
+      host.removeEventListener("wheel", onWheel);
+      host.removeEventListener("pointerdown", stop, true);
+    };
+  }, [flow]);
   // Слои, скрытые с полотна (как слои на карте). Это только вид: документ не меняется.
   const [hiddenLayers, setHiddenLayers] = useState<Set<string>>(new Set());
   // Узлы и сценарии, бывшие до команды: то, что появилось после неё, выделяем.
@@ -1360,6 +1426,8 @@ function Canvas({ onBench }: Props) {
             panOnDrag={[0, 1]}
             panActivationKeyCode="Space"
             zoomOnDoubleClick={false}
+            zoomOnScroll={false}
+            zoomOnPinch={false}
             selectionKeyCode="Shift"
             multiSelectionKeyCode={["Control", "Meta", "Shift"]}
             onBeforeDelete={async ({ nodes: gone, edges: cut }) => {
@@ -1372,7 +1440,8 @@ function Canvas({ onBench }: Props) {
             }}
             deleteKeyCode={["Delete", "Backspace"]}
             forceColorMode="dark"
-            minZoom={0.1}
+            minZoom={MIN_ZOOM}
+            maxZoom={MAX_ZOOM}
             fitView
             fitViewOptions={{ maxZoom: 1, padding: { top: "84px", bottom: "150px", right: "32px", left: "32px" } }}
           >
